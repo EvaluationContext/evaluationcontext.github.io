@@ -240,11 +240,11 @@ p.md-post-header__description,
    ====================== */
 
 /* Text sizing. Embedded widgets that size their own text (the allez workflow
-   player, .wfp) are left out; :where keeps the specificity unchanged. */
-.md-content--post .md-content__inner.md-typeset p:where(:not(.wfp *)),
-.md-content--post .md-content__inner.md-typeset li:where(:not(.wfp *)),
-.md-content--post .md-content__inner.md-typeset td:where(:not(.wfp *)),
-.md-content--post .md-content__inner.md-typeset th:where(:not(.wfp *)) {
+   player, .wfp; the git log, .ec-log) are left out; :where keeps the specificity unchanged. */
+.md-content--post .md-content__inner.md-typeset p:where(:not(.wfp *, .ec-log *)),
+.md-content--post .md-content__inner.md-typeset li:where(:not(.wfp *, .ec-log *)),
+.md-content--post .md-content__inner.md-typeset td:where(:not(.wfp *, .ec-log *)),
+.md-content--post .md-content__inner.md-typeset th:where(:not(.wfp *, .ec-log *)) {
   font-size: var(--post-content-font-size);
   font-weight: var(--post-content-weight);
   line-height: 1.75;
@@ -405,4 +405,166 @@ p.md-post-header__description,
 
 .md-typeset .ec-tokens table td code {
   font-size: 0.72em;
+}
+
+
+/* ======================
+   GIT LOG - release notes as git log --graph
+   A rail on the left with a hollow commit dot per entry, a mono meta line
+   (date, version chip, refs), a bold title, then the change lists.
+   <div class="ec-log" markdown> wraps <div class="ec-log__entry" markdown>s;
+   add ec-log__entry--head to the newest.
+   ====================== */
+
+.md-typeset .ec-log {
+  margin: 0.4rem 0 1rem;
+}
+
+.md-typeset .ec-log__entry {
+  position: relative;
+  padding: 0.9rem 0 0.9rem 2.2rem;
+}
+
+.md-typeset .ec-log__entry::before {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ec-trunk);
+}
+
+.md-typeset .ec-log__entry:first-child::before {
+  top: 1.35rem;
+}
+
+.md-typeset .ec-log__entry:last-child::before {
+  bottom: calc(100% - 1.35rem);
+}
+
+.md-typeset .ec-log__dot {
+  position: absolute;
+  left: calc(0.55rem + 1px - 0.35rem);
+  top: 1rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--md-default-bg-color);
+  border: 2px solid var(--ec-trunk);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.md-typeset .ec-log__entry--head .ec-log__dot {
+  background: var(--ec-teal);
+  border-color: var(--ec-teal);
+  box-shadow: 0 0 0 4px var(--ec-teal-ghost);
+}
+
+.md-typeset .ec-log__entry:hover .ec-log__dot {
+  background: var(--ec-teal);
+  border-color: var(--ec-teal);
+  transform: scale(1.12);
+}
+
+.md-typeset .ec-log__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.25rem;
+  font-family: var(--ec-font-mono);
+  font-size: 0.62rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .ec-log__meta a.ec-log__hash,
+.md-typeset .ec-log__ref {
+  padding: 0 0.3rem;
+  border-radius: 0.2rem;
+  line-height: 1.6;
+}
+
+.md-typeset .ec-log__meta a.ec-log__hash {
+  border: 1px solid var(--ec-line);
+  background: var(--md-code-bg-color);
+  color: var(--md-default-fg-color) !important;
+  background-image: none !important;
+}
+
+.md-typeset .ec-log__meta a.ec-log__hash:hover {
+  border-color: var(--ec-teal);
+}
+
+.md-typeset .ec-log__ref {
+  color: var(--ec-teal-dark);
+  background: var(--ec-teal-ghost);
+  font-weight: 500;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .ec-log__ref {
+  color: var(--ec-teal-light);
+}
+
+.md-typeset .ec-log__title {
+  margin: 0 0 0.35rem;
+  font-family: var(--ec-font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  transition: color 0.15s ease;
+}
+
+.md-typeset .ec-log__entry:hover .ec-log__title {
+  color: var(--ec-teal);
+}
+
+/* Under the title the changes read like `tree` output: each category is a
+   folder, its items hang off it on ├─ / └─ connectors in the rail colour */
+.md-typeset .ec-log__entry > p:not(.ec-log__meta):not(.ec-log__title) {
+  margin: 0.5rem 0 0 0.6rem;
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+
+.md-typeset .ec-log__entry ul {
+  list-style: none;
+  margin: 0 0 0 1.05rem;
+  padding: 0;
+  font-size: 0.7rem;
+}
+
+.md-typeset .ec-log__entry ul ul {
+  margin-left: 0.45rem;
+}
+
+.md-typeset .ec-log__entry ul li {
+  position: relative;
+  margin: 0;
+  padding: 0.05rem 0 0.05rem 1.1rem;
+  line-height: 1.6;
+}
+
+/* The elbow: down from the parent, across to the item */
+.md-typeset .ec-log__entry ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0.75rem;
+  height: calc(0.05rem + 0.8em);
+  border-left: 1px solid var(--ec-trunk);
+  border-bottom: 1px solid var(--ec-trunk);
+}
+
+/* The trunk carries on past every item but the last */
+.md-typeset .ec-log__entry ul li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--ec-trunk);
 }

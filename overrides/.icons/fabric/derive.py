@@ -18,7 +18,8 @@ HERE = Path(__file__).resolve().parent
 FULL_RECT = 'd="M24 0H0v24h24z"'
 KNOCKOUT = "var(--md-default-bg-color)"
 # Brand marks ship their own monochrome form in the package (`<name>_24_regular.svg`), copied by hand.
-HAND_MADE = {"fabric"}
+# cosmos-db's light sparkles and orbit ring sit on the background, not the glyph, so its outline is drawn by hand.
+HAND_MADE = {"fabric", "cosmos-db"}
 
 
 def luminance(hex_colour: str) -> float:

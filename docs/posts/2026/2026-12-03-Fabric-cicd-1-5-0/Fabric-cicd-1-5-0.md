@@ -1,5 +1,5 @@
 ---
-title: Fabric-CICD v1.5.0 - Catching Up
+title: Fabric-CICD v1.5.0
 description: Round-up of fabric-cicd changes from v0.3.0 to v1.5.0
 image: fabric-cicd.png
 date:

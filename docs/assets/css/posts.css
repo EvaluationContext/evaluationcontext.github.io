@@ -407,6 +407,41 @@ p.md-post-header__description,
   font-size: 0.72em;
 }
 
+/* ======================
+   VOTE BAR — a filled data bar behind a count in a table cell,
+   scaled by --f (0% to 100%) against the column's top value.
+   <span class="ec-votebar" style="--f: 73%">3,896</span>
+   ====================== */
+
+.md-typeset .ec-votebar {
+  position: relative;
+  display: block;
+  min-width: 4.4rem;
+  padding: 0 0.35rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-typeset .ec-votebar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: var(--f, 0%);
+  border-radius: 0.15rem;
+  background: var(--ec-teal-ghost, var(--md-accent-fg-color--transparent));
+  border-right: 2px solid var(--ec-teal, var(--md-accent-fg-color));
+}
+
+/* ======================
+   SKIPPED ROW — greys out a table row that isn't taken further.
+   Put the class on any element in the row:
+   <span id="idea-5" class="ec-skip">5</span>
+   ====================== */
+
+.md-typeset tr:has(.ec-skip) {
+  opacity: 0.45;
+}
+
 
 /* ======================
    GIT LOG - release notes as git log --graph

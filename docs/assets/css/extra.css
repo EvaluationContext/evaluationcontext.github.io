@@ -470,9 +470,12 @@ code, pre, .md-typeset code, .md-typeset pre {
   padding: 0;
   overflow: hidden;
   margin: 2em 0;
+  /* The window is neutral grey, not the site accent, in both colour schemes */
+  --ec-prompt-accent: color-mix(in srgb, var(--md-default-fg-color) 55%, var(--md-default-bg-color));
+  --ec-prompt-ghost: color-mix(in srgb, var(--md-default-fg-color) 6%, transparent);
   background-color: var(--ec-panel);
-  /* A teal edge and a soft lift set the window apart from the post around it */
-  border: 1px solid color-mix(in srgb, var(--ec-teal) 45%, var(--ec-line));
+  /* A grey edge and a soft lift set the window apart from the post around it */
+  border: 1px solid color-mix(in srgb, var(--ec-prompt-accent) 45%, var(--ec-line));
   border-radius: 0.6rem;
   box-shadow: 0 0.25rem 0.9rem rgb(0 0 0 / 0.14);
 }
@@ -482,7 +485,7 @@ code, pre, .md-typeset code, .md-typeset pre {
   margin: 0;
   padding: 0.4rem 2.2rem 0.4rem 2.2rem;
   font-size: 0.6rem;
-  background-color: var(--ec-teal-ghost);
+  background-color: var(--ec-prompt-ghost);
   border-bottom: 1px solid var(--ec-line);
 }
 
@@ -495,7 +498,7 @@ code, pre, .md-typeset code, .md-typeset pre {
 .md-typeset .prompt > summary::before {
   top: 0.4rem;
   left: 0.8rem;
-  background-color: var(--ec-teal);
+  background-color: var(--ec-prompt-accent);
   -webkit-mask-image: var(--md-admonition-icon--prompt);
           mask-image: var(--md-admonition-icon--prompt);
 }
@@ -528,7 +531,7 @@ code, pre, .md-typeset code, .md-typeset pre {
   margin: 1.3rem 0.8rem 0.4rem auto;
   padding: 0.4rem 0.7rem;
   overflow: visible;   /* keeps the label, which sits outside the bubble */
-  background-color: color-mix(in srgb, var(--ec-teal) 16%, var(--md-default-bg-color));
+  background-color: color-mix(in srgb, var(--ec-prompt-accent) 16%, var(--md-default-bg-color));
   border-radius: 0.8rem 0.8rem 0.2rem 0.8rem;
 }
 
@@ -548,7 +551,7 @@ code, pre, .md-typeset code, .md-typeset pre {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--ec-teal);
+  color: var(--ec-prompt-accent);
 }
 
 .md-typeset .admonition.prompt > blockquote,
@@ -614,13 +617,13 @@ code, pre, .md-typeset code, .md-typeset pre {
 
 .md-typeset .prompt > blockquote .task-list-item:has(input:checked) {
   color: var(--md-default-fg-color);
-  background-color: color-mix(in srgb, var(--ec-teal) 16%, var(--md-default-bg-color));
-  border-color: var(--ec-teal);
+  background-color: color-mix(in srgb, var(--ec-prompt-accent) 16%, var(--md-default-bg-color));
+  border-color: var(--ec-prompt-accent);
 }
 
 .md-typeset .prompt > blockquote .task-list-item:has(input:checked)::before {
-  background-color: var(--ec-teal);
-  border-color: var(--ec-teal);
+  background-color: var(--ec-prompt-accent);
+  border-color: var(--ec-prompt-accent);
   box-shadow: inset 0 0 0 0.15rem var(--md-default-bg-color);
 }
 
@@ -688,7 +691,7 @@ code, pre, .md-typeset code, .md-typeset pre {
   font-size: 0.6rem;
   color: var(--md-default-fg-color--lighter);
   background: var(--md-default-bg-color) no-repeat right 0.4rem center / 1.2rem
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23ec4899'/%3E%3Cpath d='m7 12 5-5 5 5M12 17V7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%236b7280'/%3E%3Cpath d='m7 12 5-5 5 5M12 17V7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   border: 1px solid var(--ec-line);
   border-radius: 999px;
 }

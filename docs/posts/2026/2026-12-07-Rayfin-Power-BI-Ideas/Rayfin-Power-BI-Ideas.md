@@ -10,7 +10,6 @@ comments: true
 categories:
   - Fabric
 tags:
-  - Power BI
   - Fabric App
   - Rayfin
 links:
@@ -62,7 +61,7 @@ Giving us the following contenders, some of which Power BI already mostly covers
 
 ## Fabric App
 
-Fabric Apps are built with Rayfin, and this one was created from the [data app template](https://learn.microsoft.com/en-us/fabric/apps/data-apps-template) with the Rayfin CLI, using an existing Semantic Model (`SVG`). The prompt refers to [Power BI Desktop for Apps](https://evaluationcontext.com/posts/Power-BI-Desktop-For-Apps/), which I covered in the previous post.
+Fabric Apps are built with Rayfin, and this one was created from the [data app template](https://learn.microsoft.com/en-us/fabric/apps/data-apps-template) with the Rayfin CLI, using an existing Semantic Model (`SVG`).
 
 !!! prompt "2. Turn the shortlist into a report"
 

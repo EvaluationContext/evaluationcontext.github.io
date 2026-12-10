@@ -2,7 +2,6 @@
 title: Explore+, a DAX Query Builder as a Fabric App
 description: Explore+ is an open source Fabric App for exploring a semantic model and taking the query to Excel
 image: hero.png
-draft: true
 date:
   created: 2026-12-10
 authors:

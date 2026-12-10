@@ -151,7 +151,7 @@ One agent wrote the shared types, then handed each capability to its own agent w
 
 The first deployment was close to a one shot. The app opened in Fabric, read the model, and every shape of DAX the builder generates ran against a real model without error. 
 
-What did break was:
+What was broken:
 
 - :daxformatter-logo: **DAX Formatter.** The address redirects, and a browser drops the body of a redirected POST, so Format needed a different address.
 - :material-microsoft-excel: **Excel exports.** Excel refused the connection files, so those exports became workbooks in the format `Analyze in Excel` uses.

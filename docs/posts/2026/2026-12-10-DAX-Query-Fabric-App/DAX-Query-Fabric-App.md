@@ -167,8 +167,8 @@ After that it was refinement from using it:
 
 There were a few explorations that didn't make it:
 
-- :material-database-outline: **Saved queries in a database.** PostgreSQL was refused in my Pro workspace, and Fabric SQL costs capacity (CU), which I wanted to keep low, so they stay in the browser. It could be worth exploring if you want long term storage or a way to share queries.
-- :material-timer-outline: **Server Timings through semantic link.** I couldn't find a supported way to run it from a Fabric App.
+- :material-database-outline: **Saved queries in a database.** PostgreSQL was doesn't seem to be my region for a Pro workspace, and Fabric SQL costs excessive capacity (CU) for this application, which I wanted to keep low, so they stay in the browser. It could be worth exploring if you want long term storage or a way to share queries.
+- :material-timer-outline: **Server Timings** I couldn't find a easy way to run it from a Fabric App.
 
 ## Next Steps
 

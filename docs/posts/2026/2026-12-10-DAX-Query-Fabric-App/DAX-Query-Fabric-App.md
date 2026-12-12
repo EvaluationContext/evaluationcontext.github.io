@@ -40,7 +40,7 @@ So I had a stab at it. **Explore+** is an open source Fabric App: a Fabric nativ
 
 ## Models
 
-A Fabric App can't pick a semantic model at run time. Each model is a connector that is registered when the app is deployed. The picker at the top of the Queries pane lists them by workspace, shows how many queries you have saved against each, and greys out any you can't query. Queries run as you, so you need Read and Build on the model.
+A Fabric App can't pick a semantic model at run time. Each model is a connector that is registered **when the app is deployed**. The picker at the top of the Queries pane lists them by workspace, shows how many queries you have saved against each, and greys out any you can't query. Queries run as you, so you need Read and Build permission on the semantic models. *Seen some comment online that build not required to query, but might be required to get measure definitions but not tested.*
 
 ![Model picker listing the registered models by workspace, with a count of saved queries and one model that needs Build permission](model-picker.png)
 
@@ -50,7 +50,7 @@ A Fabric App can't pick a semantic model at run time. Each model is a connector 
 
 The builder is inspired by the one in DAX Studio: :material-table-column: **columns** and :material-calculator: **measures**, :material-filter-outline: **filters**, :material-function-variant: **query measures** and :material-swap-vertical: **sort**. You tick fields in the Data pane or drag them in, and it writes the DAX as you go. *Edit the DAX by hand and the query becomes DAX only, until it is back in a form the builder can read.*
 
-**:material-function-variant: Define measure**, **:material-function-variant: Define dependent measures** and **:material-function-variant: Define and expand measure** are carried over from DAX Studio, so you can adjust a model measure definition in the scope of the query.
+**:material-function-variant: Define measure**, **:material-function-variant: Define dependent measures** and **:material-function-variant: Define and expand measure** are carried over from DAX Studio, so you can easily adjust a model measure definition in the scope of the query.
 
 === "Builder and DAX"
 
@@ -68,7 +68,7 @@ The builder is inspired by the one in DAX Studio: :material-table-column: **colu
 
 ## DAX Editor
 
-The editor is Monaco, with code completion, folding, find and replace with regex, multiple cursors and `Ctrl+Enter` to run. Format sends the query to [DAX Formatter](https://www.daxformatter.com) after asking first. It is the one place the query text leaves Fabric.
+The editor is Monaco, with :material-auto-fix: **code completion**, :material-unfold-less-horizontal: **folding**, :material-find-replace: **find and replace with regex**, :material-cursor-text: **multiple cursors** and :material-play: **`Ctrl+Enter` to run**. **:material-format-align-left: Format** sends the query to [DAX Formatter](https://www.daxformatter.com) after asking first. It is the one place the query text leaves Fabric.
 
 [:material-book-open: The DAX editor](https://evaluationcontext.com/explore-plus/using/editor/) · [:material-keyboard: Keyboard shortcuts](https://evaluationcontext.com/explore-plus/shortcuts/)
 
@@ -127,25 +127,21 @@ This is Marco's two-way idea. The **:material-file-export-outline: Export** menu
 
 ## How It Was Built
 
-The last post ended with me saying the cost of building with an agent is mostly rework, and that every behaviour lived in a prompt that died with the chat session. So this time nothing was built until it had been planned, drawn and specced.
+The last post ended on two guidelines: plan before building, and use a spec-driven framework so behaviours outlive the chat session they were agreed in. So this time nothing was built until it had been planned, drawn and specced.
 
 ### Plan
 
-Before any code I had the agent work out from the docs what a Fabric App can and can't do with a semantic model. That is where the model picker became a list of registered models, because Rayfin needs a connector per semantic model. It is also where Server Timings were dropped, because the connector has no way to collect them. Anything the docs didn't settle went on a list of things to test once deployed, such as whether the app could call DAX Formatter and whether Excel would accept the connection files.
+Before any code I had the agent work out from the docs what a Fabric App can and can't do with a semantic model. That is where the model picker became a list of registered models, because Rayfin needs a connector per semantic model. I wanted to include Server Timings, that that was dropped, because the connector has no way to collect them. Anything the docs didn't settle went on a list of things to test once deployed, such as whether the app could call DAX Formatter and whether Excel would accept the connection files.
 
 ### Wireframe
 
-Then a wireframe, with each numbered note marked as documented, needing a test or not available, followed by a mock-up matched to screenshots of Power BI's model view and DAX query view.
+Then a wireframe, so the plan came from both directions: what the semantic model can give, and what the app's frontend needs, informing for requirements for what needs to happen inbetween. In an app this small that layer is thin, but on a full data engineering project planning from both ends is essential. An agent can draw a dummy page as SVG or HTML in minutes, which is far cheaper than reworking a built app later.
 
 ![Wireframe of Explore+ with numbered notes on what is documented, what needs a test and what is not available](wireframe.png)
 
 ### Spec
 
-The behaviours went into an [OpenSpec](https://github.com/Fission-AI/OpenSpec) change in the repo: nine capability specs, a design and a task list. The tasks did everything they could locally against made-up data first, then deployed. The specs are in the `openspec` folder of the repo and every change since has gone through them.
-
-### Build
-
-One agent wrote the shared types, then handed each capability to its own agent with a written brief, checked their tests and made one commit per task. **64** of the **72** tasks were done before anything touched a tenant.
+The behaviours went into an [OpenSpec](https://github.com/Fission-AI/OpenSpec) change in the repo: nine capability specs, a design and a task list. The tasks did everything they could locally against made-up data first, then deployed. The specs are in the `openspec` folder of the repo and every change since has gone through them. So when I, or anyone else, start a new session, the agent picks up from the specs rather than from scratch.
 
 ### Result
 
@@ -156,7 +152,7 @@ What was broken:
 - :daxformatter-logo: **DAX Formatter.** The address redirects, and a browser drops the body of a redirected POST, so Format needed a different address.
 - :material-microsoft-excel: **Excel exports.** Excel refused the connection files, so those exports became workbooks in the format `Analyze in Excel` uses.
 
-After that it was refinement from using it:
+After that there was some refinement work, from playing with it:
 
 - :material-checkbox-marked-outline: **Filter values.** The builder runs a query to get a column's values, so you can pick them rather than type them.
 - :material-drag: **Drag and drop.** Fields can be dragged into the builder.

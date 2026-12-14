@@ -9,6 +9,10 @@ Two more from the same package that are not items: `:fabric-workspace:` (`group_
 
 Renamed from the package: `org-app.svg` is `apps_24_item.svg` and `graph-model.svg` is `graph_model_instance_24_item.svg`. `ontology.svg` is not in 6.1.0 and comes from 13.0.0 (`svg/ontology_24_item.svg`; from 8.x the package keeps its icons under `svg/` rather than `dist/svg/`).
 
+Also from 13.0.0, renamed: `app-backend.svg` is `svg/fabric_apps_24_item.svg` and `mirrored-databricks-catalog.svg` is `svg/mirrored_catalog_24_item.svg`.
+
+`deployment-plan.svg` and `graph-query-set.svg` are not in the package either. They come from the same sprite as the three below (views `c_deployment_plan_24` and `c_graph_queryset_24`, ids prefixed `idpl-` and `igqs-`), and `derive.py` makes their outlines.
+
 `cosmos-db.svg`, `dbt-job.svg` and `map.svg` are not in the package. They come from the Power BI service's sprite (`https://content.powerapps.com/resource/powerbiwfe/images/artifact-colored-icons.9275ac5e8b28c3409a3c.svg`, views `c_azure_cosmos_database_native_24`, `c_dbtitem_24` and `c_map_24`), with the nested `<svg>` for each view cut out and its ids prefixed (`icdb-`, `idbt-`, `imap-`). `cosmos-db-outline.svg` is hand-made: its light sparkles and orbit ring sit on the background, so `derive.py` would knock them out; they are drawn in currentColor, with the ring knocked out only where it crosses the planet.
 
 To add one: copy `<package>/dist/svg/<name>_24_item.svg` here under the item's name, replace its `width` and `height` attributes with `viewBox="0 0 24 24"`, then run `python overrides/.icons/fabric/derive.py` to make the outline. Zensical caches inlined icons in `.cache/` at the repo root; delete it after changing anything here.

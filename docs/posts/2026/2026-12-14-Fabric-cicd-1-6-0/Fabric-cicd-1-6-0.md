@@ -60,13 +60,13 @@ Deployment plans, App Backends and strict environment mapping
 - **Config:** [`enable_strict_environment_mapping`](https://microsoft.github.io/fabric-cicd/1.6.0/how_to/config_deployment/#strict-environment-mapping)
 - **Python:** `3.15` support
 
-</div>
+:material-bug-outline: **Bug Fixes**
+
+- [Various](https://microsoft.github.io/fabric-cicd/1.6.0/changelog/#v160-december-09-2026)
 
 </div>
 
-!!! info "Bug Fixes"
-
-    I've left the four bug fixes out. You can find them in the [changelog](https://microsoft.github.io/fabric-cicd/1.6.0/changelog/).
+</div>
 
 ### Deployment Plans
 
@@ -126,11 +126,11 @@ Things to watch for:
 - :material-link-variant-off: **Standard publish.** Without bulk publish, a plan's items can show "Removed from workspace" even though they exist in the target
 - :material-timer-sand: **Post-deployment steps.** The plan may not wait for fabric-cicd to publish Environments or bind semantic model connections, so a Notebook that needs an Environment's libraries can fail
 
-This isn't ideal, and I hope it improves. The batching is there because Fabric's [auto-binding](https://learn.microsoft.com/en-us/fabric/cicd/cross-workspace-dependency-binding) is incomplete: a reference that isn't stored as a logical id has to be re-pointed with an `$items.*` variable, and that is what adds a batch. Until auto-binding is more complete, that can stop a plan running on a first deploy.
+This isn't ideal, and I hope it improves. The batching is there because Fabric's [auto-binding](https://learn.microsoft.com/en-us/fabric/cicd/cross-workspace-dependency-binding) is incomplete: a reference that isn't stored as a logical id has to be re-pointed with an `$items.*` ([dynamic replacement](https://microsoft.github.io/fabric-cicd/1.6.0/how_to/parameterization/#dynamic-replacement)) variable. It adds a batch when the item it points at is in the same workspace and new to the target. Cross-workspace references use dynamic replacement too (`$workspace.<name>.$items.*`), but those items have to exist already, so they don't add a batch.
 
 #### Active Value Sets
 
-Active value sets have moved on since I wrote [Swipe Left or Swipe Right](https://evaluationcontext.com/posts/fabric-deployment-plans/). At that time, the docs said a plan couldn't change a Variable Library's active value set, so a plan in a new workspace used **Default value set**. Apparently that changed silently. The limitation was [rewritten in November](https://github.com/MicrosoftDocs/fabric-docs/commit/060aec210d205d10a891d8e19598021751e3b16a), and the plan canvas now lets you pick a value set for a library in the plan:
+As a side note, not part of the fabric-cicd release but relevant here, active value sets have moved on since I wrote [Swipe Left or Swipe Right](https://evaluationcontext.com/posts/fabric-deployment-plans/). At that time, the docs said a plan couldn't change a Variable Library's active value set, so a plan in a new workspace used **Default value set**. Apparently that changed silently. The limitation was [rewritten in November](https://github.com/MicrosoftDocs/fabric-docs/commit/060aec210d205d10a891d8e19598021751e3b16a), and the plan canvas now lets you pick a value set for a library in the plan:
 
 !!! quote "Microsoft Docs: What is a deployment plan in Microsoft Fabric?"
 
@@ -139,7 +139,7 @@ Active value sets have moved on since I wrote [Swipe Left or Swipe Right](https:
 
 I can't find an announcement on the Fabric blog, and that line is about all the docs say. There is no how-to, the `plan.yml` reference doesn't list the option, and the [Variable Library CI/CD](https://learn.microsoft.com/en-us/fabric/cicd/variable-library/variable-library-cicd#use-variable-library-values-in-a-deployment-plan) page still says a deployment doesn't change the active value set.
 
-That being said, a value set named in the plan is fixed, so that plan only suits one environment. You are better off leaving it out and letting fabric-cicd handle it for you: before it runs the plan, fabric-cicd activates the value set named after the target environment on every library in scope, so one plan works for every environment. The names have to match exactly, otherwise it falls back to the default value set.
+That being said, a value set named in the plan is fixed, so that plan only suits one environment. You are better off leaving it out and letting fabric-cicd handle it for you: before it runs the plan, fabric-cicd activates the value set named after the target environment on every library in scope, so one plan works for every environment. The names have to match exactly, otherwise it falls back to the default value set. The exception is if you want a plan per environment anyway, which might be the case if each one needs different pre-deploy and post-deploy actions.
 
 ### Lakehouse Definitions
 
@@ -164,7 +164,7 @@ There is a middle route, which I haven't tried. The documented Rayfin CLI only b
 
 From there it is like any other fabric-cicd item. Connectors in `rayfin.yml` keep pointing at the source items, so they need rules in `parameter.yml` ([docs](https://microsoft.github.io/fabric-cicd/1.6.0/how_to/parameterization/#app-backends)):
 
-```yaml title="parameter.yml"
+```yaml title="parameter.yml" hl_lines="3-6 11-14"
 key_value_replace:
     # Workspace that contains the connected Semantic Model
     - find_key: $.connectors.salesmodel.config.workspaceId
@@ -189,7 +189,7 @@ Things to watch for:
 - :material-web: **Frontend config.** With `rayfin up` each environment gets its own build, so this doesn't come up. With fabric-cicd one build is copied to every environment. If the backend URL and key are compiled into the frontend, the copy keeps calling the app in the environment it was built for. The frontend has to read them at startup from `rayfin.config.json`, which Fabric regenerates for each target, using `resolveRayfinConfig`. The current Rayfin template does this, but an app scaffolded from an older one may not
 - :material-zip-box-outline: **ZIP bundles.** `parameter.yml` doesn't reach inside them
 - :material-key-outline: **Secrets.** Names are deployed, values aren't, so set them by hand in each environment
-- :material-database-alert-outline: **Schema changes.** Applied to the target's database with no guard that I can find, so removing an entity or field can lose data. `rayfin up` refuses that unless you pass `--force`
+- :material-database-alert-outline: **Schema changes.** The fabric-cicd docs warn that schema changes are applied to the target's database, and that removing or changing an entity or field can be destructive. The fabric-cicd team might be hedging, and I haven't tested it personally, but it is something to keep in mind. `rayfin up` refuses a destructive change unless you pass `--force`
 - :material-file-tree-outline: **Child items.** The app creates its own SQL Database and User Data Functions. Exclude them from unpublish, or they are deleted as orphans
 - :material-delete-alert-outline: **Unpublish.** Off unless you set `enable_appbackend_unpublish`. Deleting the app also deletes its database, users, files and secrets
 - :material-timer-outline: **Timeout.** A new app can take several minutes to provision. Raise `FABRIC_CICD_RETRY_API_MAX_DURATION_SECONDS` if it times out

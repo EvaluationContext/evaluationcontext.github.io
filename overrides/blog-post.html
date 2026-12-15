@@ -1,0 +1,178 @@
+{#-
+  The theme's blog-post.html (Zensical 0.0.69) with one change: each related
+  link gets a logo picked from its URL (link_icon below). The theme has no
+  block around the links, so this is a full copy; compare it with the theme's
+  file when Zensical is upgraded.
+-#}
+{% extends "main.html" %}
+{% import "partials/nav-item.html" as item with context %}
+{#- Icon for a related link, first match wins. Relative links are this site's. -#}
+{%- macro link_icon(url) -%}
+  {%- if "//evaluationcontext.com" in url or url is not startingwith "http" -%}
+    ec/logo
+  {%- elif "daxlib.org" in url -%}
+    daxlib/logo
+  {%- elif "microsoft.github.io/fabric-cicd" in url -%}
+    fontawesome/solid/code
+  {%- elif "fabric.microsoft.com" in url -%}
+    fabric/fabric-outline
+  {%- elif "//github.com" in url -%}
+    fontawesome/brands/github
+  {%- elif "microsoft.com" in url or "microsoft.github.io" in url -%}
+    material/microsoft
+  {%- else -%}
+    lucide/link
+  {%- endif -%}
+{%- endmacro -%}
+{% block container %}
+  <div class="md-content md-content--post" data-md-component="content">
+    <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner md-post">
+          <nav class="md-nav md-nav--primary">
+            <div class="md-post__back">
+              <div class="md-nav__title md-nav__container">
+                <a href="{{ page.parent.url | url }}" class="md-nav__link">
+                  {% set icon = config.theme.icon.blog.back %}
+                  {% include ".icons/" ~ icon ~ ".svg" %}
+                  <span class="md-ellipsis">
+                    {{ lang.t("blog.index") }}
+                  </span>
+                </a>
+              </div>
+            </div>
+            {% if page.authors %}
+              <div class="md-post__authors md-typeset">
+                {% for author in page.authors %}
+                  <div class="md-profile md-post__profile">
+                    <span class="md-author md-author--long">
+                      <img src="{{ author.avatar | url }}" alt="{{ author.name }}">
+                    </span>
+                    <span class="md-profile__description">
+                      <strong>
+                        {% if author.url %}
+                          <a href="{{ author.url | url }}">{{ author.name }}</a>
+                        {% else %}
+                          {{ author.name }}
+                        {% endif %}
+                      </strong>
+                      <br>
+                      {{ author.description }}
+                    </span>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+            <ul class="md-post__meta md-nav__list">
+              <li class="md-nav__item md-nav__item--section">
+                <div class="md-post__title">
+                  <span class="md-ellipsis">
+                    {{ lang.t("blog.meta") }}
+                  </span>
+                </div>
+                <nav class="md-nav">
+                  <ul class="md-nav__list">
+                    <li class="md-nav__item">
+                      <div class="md-nav__link">
+                        {% set icon = config.theme.icon.blog.date %}
+                        {% include ".icons/" ~ icon ~ ".svg" %}
+                        <time datetime="{{ page.config.date.created }}" class="md-ellipsis">
+                          {{- page.config.date.created | date -}}
+                        </time>
+                      </div>
+                    </li>
+                    {% if page.config.date.updated %}
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          {% set icon = config.theme.icon.blog.date_updated %}
+                          {% include ".icons/" ~ icon ~ ".svg" %}
+                          <time datetime="{{ page.config.date.updated }}" class="md-ellipsis">
+                            {{- page.config.date.updated | date -}}
+                          </time>
+                        </div>
+                      </li>
+                    {% endif %}
+                    {% if page.categories %}
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          {% set icon = config.theme.icon.blog.categories %}
+                          {% include ".icons/" ~ icon ~ ".svg" %}
+                          <span class="md-ellipsis">
+                            {{ lang.t("blog.categories.in") }}
+                            {% for category in page.categories %}
+                              <a href="{{ category.url | url }}">
+                                {{- category.title -}}
+                              </a>
+                              {%- if loop.revindex > 1 %}, {% endif -%}
+                            {% endfor -%}
+                          </span>
+                        </div>
+                      </li>
+                    {% endif %}
+                    {% if page.config.readtime %}
+                      {% set time = page.config.readtime %}
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          {% set icon = config.theme.icon.blog.readtime %}
+                          {% include ".icons/" ~ icon ~ ".svg" %}
+                          <span class="md-ellipsis">
+                            {% if time == 1 %}
+                              {{ lang.t("readtime.one") }}
+                            {% else %}
+                              {{ lang.t("readtime.other") | replace("#", time) }}
+                            {% endif %}
+                          </span>
+                        </div>
+                      </li>
+                    {% endif %}
+                  </ul>
+                </nav>
+              </li>
+            </ul>
+            {% if page.config.links %}
+              <ul class="md-post__meta md-nav__list">
+                <li class="md-nav__item md-nav__item--section">
+                  <div class="md-post__title">
+                    <span class="md-ellipsis">
+                      {{ lang.t("blog.references") }}
+                    </span>
+                  </div>
+                  <nav class="md-nav">
+                    <ul class="md-nav__list">
+                      {% for nav_item in page.config.links %}
+                        {% if nav_item.children %}
+                          {#- A nested group of links: left to the theme, no logo -#}
+                          {% set path = "__ref_" ~ loop.index %}
+                          {{ item.render(nav_item, path, 1) }}
+                        {% else %}
+                          <li class="md-nav__item">
+                            <a href="{{ nav_item.url | url }}" class="md-nav__link">
+                              {% set icon = link_icon(nav_item.url) | trim %}
+                              {% include ".icons/" ~ icon ~ ".svg" %}
+                              <span class="md-ellipsis">
+                                {{ nav_item.title }}
+                              </span>
+                            </a>
+                          </li>
+                        {% endif %}
+                      {% endfor %}
+                    </ul>
+                  </nav>
+                </li>
+              </ul>
+            {% endif %}
+          </nav>
+          {% if "toc.integrate" in features %}
+            {% include "partials/toc.html" %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <article class="md-content__inner md-typeset">
+      <a id="__skip" tabindex="-1"></a>
+      {% block content %}
+        {% include "partials/content.html" %}
+      {% endblock %}
+    </article>
+  </div>
+{% endblock %}

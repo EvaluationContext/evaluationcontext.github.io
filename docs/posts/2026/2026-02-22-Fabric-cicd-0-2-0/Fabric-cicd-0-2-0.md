@@ -16,8 +16,6 @@ tags:
 links:
   - fabric-cicd Docs: https://microsoft.github.io/fabric-cicd/latest/
   - Fabric Blog: https://blog.fabric.microsoft.com/en-gb/blog/announcing-official-support-for-microsoft-fabric-cicd-tool?ft=All
-  - Fabric-cicd, Kicking the tyres: https://evaluationcontext.com/posts/fabric-cicd/
-  - Fabric-CICD Updates - Semantic Models, Parameters and Config: https://evaluationcontext.com/posts/Fabric-cicd-0-1-33/
 slug: posts/Fabric-cicd-0-2-0
 ---
 

@@ -21,12 +21,6 @@ links:
   - MS Docs - Fabric CI/CD concepts and best practices: https://learn.microsoft.com/fabric/fundamentals/understand-best-practices-fabric-cicd
   - MS Docs - Tutorial, Azure DevOps and the fabric-cicd library: https://learn.microsoft.com/fabric/cicd/tutorial-fabric-cicd-azure-devops
   - MS Docs - How Microsoft develops with DevOps: https://learn.microsoft.com/en-us/devops/develop/how-microsoft-develops-devops
-  - Fabric-cicd, Kicking the tyres: https://evaluationcontext.com/posts/fabric-cicd/
-  - One Pipeline to Rule Them All: https://evaluationcontext.com/posts/one-pipeline/
-  - Fabric-CICD Updates - Semantic Models, Parameters and Config: https://evaluationcontext.com/posts/Fabric-cicd-0-1-33/
-  - Fabric-CICD - It's Official: https://evaluationcontext.com/posts/Fabric-cicd-0-2-0/
-  - CICD for Fabric Data Teams: https://evaluationcontext.com/posts/CICD-Fabric-Data-Teams/
-  - Lost Connections: https://evaluationcontext.com/posts/cicd-connections/
 slug: posts/fabric-cicd-first-deploy
 ---
 

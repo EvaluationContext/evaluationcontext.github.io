@@ -17,17 +17,10 @@ tags:
   - Git
 links:
   - fabric-cicd Docs: https://microsoft.github.io/fabric-cicd/1.3.0/
-  - Groundwork: https://evaluationcontext.com/posts/fabric-cicd-first-deploy/
   - LogicalIds and Variable Libraries Do the Same Job: https://evaluationcontext.com/posts/logicalid-variable-libraries/
   - MS Docs - Automate Git integration by using APIs: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-automation
   - MS Docs - Git integration with service principal: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-integration-with-service-principal
   - MS Docs - Cross-workspace dependency binding: https://learn.microsoft.com/en-us/fabric/cicd/cross-workspace-dependency-binding
-  - Fabric-cicd, Kicking the tyres: https://evaluationcontext.com/posts/fabric-cicd/
-  - One Pipeline to Rule Them All: https://evaluationcontext.com/posts/one-pipeline/
-  - Fabric-CICD Updates - Semantic Models, Parameters and Config: https://evaluationcontext.com/posts/Fabric-cicd-0-1-33/
-  - Fabric-CICD - It's Official: https://evaluationcontext.com/posts/Fabric-cicd-0-2-0/
-  - CICD for Fabric Data Teams: https://evaluationcontext.com/posts/CICD-Fabric-Data-Teams/
-  - Lost Connections: https://evaluationcontext.com/posts/cicd-connections/
 slug: posts/fabric-cicd-feature-workflow
 ---
 

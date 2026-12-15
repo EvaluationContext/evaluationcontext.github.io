@@ -18,7 +18,6 @@ tags:
 links:
   - fabric-cicd Docs: https://microsoft.github.io/fabric-cicd/1.6.0/
   - fabric-cicd Changelog: https://microsoft.github.io/fabric-cicd/1.6.0/changelog/
-  - Fabric-CICD v1.5.0: https://evaluationcontext.com/posts/Fabric-cicd-1-5-0/
   - Fabric Deployment Plans - Swipe Left or Swipe Right: https://evaluationcontext.com/posts/fabric-deployment-plans/
   - MS Docs - Fabric Apps lifecycle management guide: https://learn.microsoft.com/en-us/fabric/apps/fabric-apps-lifecycle-management
   - MS Docs - Configure Git integration for your Fabric app: https://learn.microsoft.com/en-us/fabric/apps/source-control

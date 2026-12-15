@@ -150,7 +150,7 @@ A [Fabric app](https://learn.microsoft.com/en-us/fabric/apps/overview) is an `Ap
 
 Git integration commits the built app, not its source: the frontend and functions as ZIP files, plus `rayfin.yml` ([source control for Fabric apps](https://learn.microsoft.com/en-us/fabric/apps/source-control)). fabric-cicd deploys that as it is. It can't do the build, because the Fabric APIs only accept the built ZIP.
 
-I'm not impressed. A built ZIP in the repo isn't source control: there is no diff to review, and the source has to live somewhere else. I wouldn't deploy a Fabric app this way at this time, and it is another strike against git integration.
+I'm not impressed. A built ZIP in the repo isn't source control: there is no diff to review, and the source has to live somewhere else. It is another strike against git integration.
 
 Microsoft's own [Fabric Apps lifecycle management guide](https://learn.microsoft.com/en-us/fabric/apps/fabric-apps-lifecycle-management) recommends keeping the source in git and having a pipeline run the Rayfin CLI.
 
